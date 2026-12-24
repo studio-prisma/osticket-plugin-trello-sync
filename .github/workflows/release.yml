@@ -44,6 +44,7 @@ jobs:
         with:
           ref: ${{ steps.tag.outputs.name }}
           fetch-depth: 0
+          persist-credentials: false
 
       # Version-Gate: die Version steht an genau einer Stelle (plugin.php).
       # Laufen Tag und Manifest auseinander, bricht der Release ab.
