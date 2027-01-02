@@ -35,6 +35,15 @@ A red pipeline is not mergeable. If a check fails for a reason unrelated to your
 - Comments explain *why*, not *what*. The code already says what.
 - No placeholder or example data pointing at real hosts. Use `example.com`, `192.0.2.0/24`, `203.0.113.0/24`.
 
+### Database changes are additive
+
+Rolling back a release only swaps the files, never the database. The previous version of the plugin therefore has to run on the newer schema.
+
+- Only add tables, columns and indexes. No dropping, renaming or changing the type of anything an older version reads or writes. Clean-up on uninstall is the only exception.
+- A new column is nullable or has a default, otherwise the older version can no longer insert rows.
+- Removing something takes two releases: first stop using it, drop it in a later one.
+- Before tagging a release with a schema change: install the new version, switch the files back to the previous release and check that it still reads and writes.
+
 ## Documentation
 
 Documentation is part of the change, not a follow-up.
